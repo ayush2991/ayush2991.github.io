@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Design Tokens — Single Source of Truth
+   ==========================================================================
+   All colors, typography, spacing, layout dimensions, radii, borders, icon
+   and control sizes, shadows, opacity, motion, and z-index values live here.
+   Do not introduce raw hex/rgba values, ad-hoc font sizes, or static spacing
+   offsets in style.css or index.html.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Theme-Variant Palette (Light Default)
+     ------------------------------------------------------------------------ */
+  color-scheme: light;
+  --color-bg: #f3f2f2;
+  --color-surface-card: #ffffff;
+  --color-text: #201f1d;
+  --color-muted: rgba(32, 31, 29, 0.68);
+  --color-muted-body: rgba(32, 31, 29, 0.85);
+  --color-accent: #7d5411;
+  --color-divider: rgba(32, 31, 29, 0.16);
+  --color-shadow: #000000;
+
+  /* Derived surfaces, interactive tints & borders (auto-adapt to theme) */
+  --color-hover-tint: color-mix(in srgb, var(--color-text) 5%, transparent);
+  --color-surface-subtle: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --color-divider-subtle: color-mix(in srgb, var(--color-divider) 65%, transparent);
+  --color-border-hover: color-mix(in srgb, var(--color-text) 32%, var(--color-divider));
+  --color-border-accent-subtle: color-mix(in srgb, var(--color-accent) 28%, var(--color-divider));
+  --color-border-accent-hover: color-mix(in srgb, var(--color-accent) 60%, var(--color-divider));
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  --color-accent-tint-solid: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface-card));
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --color-featured-wash: color-mix(in srgb, var(--color-accent) 8.5%, var(--color-surface-card));
+  --color-scrollbar-thumb: color-mix(in srgb, var(--color-accent) 32%, transparent);
+
+  --surface-featured-gradient: linear-gradient(
+    170deg,
+    var(--color-surface-card) 0%,
+    color-mix(in srgb, var(--color-surface-card) 88%, var(--color-bg)) 45%,
+    var(--color-featured-wash) 100%
+  );
+
+  /* Elevation & shadow presets */
+  --shadow-card: 0 1px 3px color-mix(in srgb, var(--color-shadow) 2%, transparent);
+  --shadow-card-hover:
+    0 6px 18px color-mix(in srgb, var(--color-text) 6%, transparent),
+    0 2px 5px color-mix(in srgb, var(--color-shadow) 3%, transparent);
+  --shadow-featured:
+    0 1px 4px color-mix(in srgb, var(--color-shadow) 3%, transparent),
+    0 4px 14px color-mix(in srgb, var(--color-accent) 5%, transparent);
+  --shadow-featured-hover:
+    0 8px 24px color-mix(in srgb, var(--color-accent) 12%, transparent),
+    0 2px 6px color-mix(in srgb, var(--color-shadow) 4%, transparent);
+  --shadow-pill: 0 2px 8px color-mix(in srgb, var(--color-shadow) 8%, transparent);
+
+  /* ------------------------------------------------------------------------
+     2. Typography
+     ------------------------------------------------------------------------ */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale */
+  --fs-display: 32px; /* sidebar h1, mobile header name */
+  --fs-title: 24px;   /* pillar card titles */
+  --fs-heading: 18px; /* section labels, role & row titles */
+  --fs-body: 15px;    /* paragraphs, pillar item links, company names, mobile menu */
+  --fs-sub: 14px;     /* nav, descriptions, contact list, degrees */
+  --fs-small: 13px;   /* highlights label, education meta, footer/row links */
+  --fs-meta: 12px;    /* skill tags, pillar blurbs, mobile role */
+  --fs-micro: 11px;   /* dates, years, kickers, reading-time & tech pills */
+
+  /* Font weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Line heights */
+  --lh-tight: 1.15;   /* display names */
+  --lh-snug: 1.25;    /* titles, compact headers */
+  --lh-normal: 1.5;   /* sub-copy, blurbs, eyebrows */
+  --lh-body: 1.55;    /* global body rhythm */
+  --lh-relaxed: 1.65; /* long-form intro prose */
+
+  /* Letter spacing */
+  --tracking-display: -0.45px;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-subtle: 0.02em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.06em;
+  --tracking-widest: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     3. Spacing Scale (4pt Grid)
+     ------------------------------------------------------------------------ */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* ------------------------------------------------------------------------
+     4. Semantic Layout Constants
+     ------------------------------------------------------------------------ */
+  --measure: 84ch;
+  --layout-max-width: 1400px;
+  --layout-gutter: var(--space-12);
+  --layout-bottom-padding: var(--space-20);
+  --sidebar-width: 320px;
+  --nav-gap: var(--space-7);
+  --nav-padding-right: 120px; /* clears fixed .theme-toggle on desktop */
+  --row-pad: var(--space-5);
+  --pillar-list-max-height: 220px;
+  --pillar-fade-height: var(--space-7);
+  --pillar-scrollbar-gutter: var(--space-2);
+
+  /* ------------------------------------------------------------------------
+     5. Radii & Borders
+     ------------------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 12px;
+  --radius-full: 9999px;
+
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+
+  /* ------------------------------------------------------------------------
+     6. Element Sizes (Icons, Dots, Controls)
+     ------------------------------------------------------------------------ */
+  --icon-sm: 12px;
+  --icon-md: 16px;
+  --icon-lg: 18px;
+  --dot-size: 6px;
+  --control-size-sm: 32px;
+  --scrollbar-width: 4px;
+
+  /* ------------------------------------------------------------------------
+     7. Opacity, Motion & Z-Index
+     ------------------------------------------------------------------------ */
+  --opacity-muted: 0.85;
+
+  --ease-default: ease;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+
+  --z-base: 1;
+  --z-elevated: 2;
+  --z-floating: 10;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Theme Overrides
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #2d2b2b;
+    --color-surface-card: #353333;
+    --color-text: #f8f4f4;
+    --color-muted: #9b9797;
+    --color-muted-body: #bab6b6;
+    --color-accent: #e1ad66;
+    --color-divider: #444141;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #2d2b2b;
+  --color-surface-card: #353333;
+  --color-text: #f8f4f4;
+  --color-muted: #9b9797;
+  --color-muted-body: #bab6b6;
+  --color-accent: #e1ad66;
+  --color-divider: #444141;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Token Overrides
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  :root {
+    --fs-display: 30px;
+    --layout-gutter: var(--space-8);
+    --layout-bottom-padding: var(--space-16);
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --fs-display: 28px;
+    --fs-heading: 16px;
+    --fs-sub: 13px;
+    --row-pad: var(--space-4);
+    --layout-gutter: var(--space-5);
+  }
+}

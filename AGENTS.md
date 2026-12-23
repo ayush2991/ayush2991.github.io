@@ -14,49 +14,50 @@ This repository hosts the personal portfolio website of **Aayush Agarwal**, Seni
 - **Direct Deployment**: Deployed directly via GitHub Pages from the `main` branch.
 - **Key Files**:
   - `index.html`: Core markup and document structure.
-  - `style.css`: All CSS styling, custom properties (design tokens), layout grids, and animations.
+  - `tokens.css`: Single source of truth for all design tokens (colors, surfaces, shadows, typography, spacing, layout, radii, borders, icon/control sizes, opacity, motion, and z-index).
+  - `style.css`: Component and layout styles consuming tokens from `tokens.css`.
   - `script.js`: Vanilla JavaScript managing theme toggling, accordion interaction, mobile menu, and pillar card scroll cues.
-  - `DESIGN_SYSTEM.md`: Complete design specification and design token dictionary.
 
 ---
 
 ## 2. Design System Requirement
 
 > [!IMPORTANT]
-> **All UI, styling, and layout changes MUST strictly conform to [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).**
-> Do not introduce ad-hoc styles, untokenized colors, arbitrary font sizes, or foreign UI patterns.
+> **[`tokens.css`](tokens.css) is the single source of truth for all visual tokens.**
+> Do not create a separate markdown design-system document, and do not introduce ad-hoc styles, untokenized colors, raw font overrides, or static spacing/radius offsets.
 
-### Core Token Adherence
-- **Colors**: Always use CSS variables (`var(--color-bg)`, `var(--color-text)`, `var(--color-accent)`, `var(--color-divider)`, `var(--color-muted)`, `var(--color-muted-body)`, `var(--color-surface-card)`). Never hardcode hex/RGB values in style rules.
-- **Dual Themes**: Every new element must look intentional in both **Light** and **Dark** themes. Test color contrast in both modes.
-- **Spacing**: Use the 9-step spacing scale tokens (`--sp-1` through `--sp-9`). Do not invent arbitrary margins or paddings (except documented component constants like `--row-pad` or the 28px nav gap).
-- **Typography**:
-  - Headings & Names: `--font-heading` (*Cormorant Garamond*).
-  - Eyebrows, Labels, Tags, Cues: `--font-body` (*Lora*).
-  - Body, Navigation, Highlights, Technical Copy: `--font-sans` (*system-ui*).
-  - Scale: Font sizes must map strictly to `--fs-display`, `--fs-heading`, `--fs-body`, `--fs-sub`, `--fs-small`, `--fs-meta`, or `--fs-micro`.
-- **Accents**: Maintain the single warm amber/sepia accent aesthetic (`#7d5411` light / `#e1ad66` dark). Do not introduce saturated brand colors or multi-colored tags.
+### Token Groups in `tokens.css`
+- **Colors, Surfaces & Shadows**: Base palette (`--color-bg`, `--color-surface-card`, `--color-text`, `--color-muted`, `--color-muted-body`, `--color-accent`, `--color-divider`, `--color-shadow`), derived tints/borders (`--color-hover-tint`, `--color-surface-subtle`, `--color-divider-subtle`, `--color-border-*`, `--color-accent-*`, `--color-featured-wash`, `--color-scrollbar-thumb`, `--surface-featured-gradient`), and elevation presets (`--shadow-card`, `--shadow-card-hover`, `--shadow-featured`, `--shadow-featured-hover`, `--shadow-pill`).
+- **Typography**: Font families (`--font-heading` *Cormorant Garamond*, `--font-body` *Lora*, `--font-sans` *system-ui*, `--font-mono`), type scale (`--fs-display`, `--fs-title`, `--fs-heading`, `--fs-body`, `--fs-sub`, `--fs-small`, `--fs-meta`, `--fs-micro`), weights (`--fw-*`), line heights (`--lh-*`), and tracking (`--tracking-*`).
+- **Spacing & Layout**: 4pt spacing scale (`--space-0-5`, `--space-1` through `--space-20`) plus semantic layout constants (`--measure`, `--layout-max-width`, `--layout-gutter`, `--layout-bottom-padding`, `--sidebar-width`, `--nav-gap`, `--nav-padding-right`, `--row-pad`, `--pillar-*`).
+- **Element Properties**: Radii (`--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`, `--radius-full`), border widths (`--border-width`, `--focus-ring-width`), icon/dot/control sizes (`--icon-sm`, `--icon-md`, `--icon-lg`, `--dot-size`, `--control-size-sm`, `--scrollbar-width`), opacity (`--opacity-muted`), motion (`--ease-default`, `--duration-fast`, `--duration-base`), and z-index (`--z-base`, `--z-elevated`, `--z-floating`).
+
+### Strict Styling Rules
+- **No hardcoded colors**: Never write raw hex, `rgb()`, `rgba()`, or ad-hoc `color-mix()` in `style.css` or `index.html`. Add or reuse a token in `tokens.css` and ensure it works in both light and dark themes.
+- **No raw typography overrides**: Never write raw `font-size`, `line-height`, `font-weight`, or `letter-spacing` literals outside `tokens.css`.
+- **No static spacing/radius arithmetic**: Never write raw pixel spacing/radii or static offsets like `calc(var(--space-3) + 2px)`. Pure negation of a token (e.g. `calc(-1 * var(--space-3))` for negative-margin hover bleeds) is allowed.
+- **No inline styles**: Keep all styling in `style.css`; never add `style="..."` attributes or inline hover handlers in `index.html`.
+- **Single warm accent**: Maintain the warm amber/sepia accent aesthetic (`#7d5411` light / `#e1ad66` dark) without introducing unrelated brand colors.
 
 ---
 
 ## 3. Responsive Layout Guidelines
 
-The layout relies on a clean CSS Grid architecture with three critical responsive tiers:
+The layout relies on a clean CSS Grid architecture with three responsive tiers (responsive token overrides live at the bottom of `tokens.css`):
 
 1. **Desktop (> 860px)**:
-   - Two-column grid (`320px 1fr`).
+   - Two-column grid (`var(--sidebar-width) 1fr`).
    - Sticky sidebar on the left with a right-hand hairline divider.
-   - Top right navigation row (`.nav`) with 120px right padding to clear the fixed theme toggle button.
+   - Top right navigation row (`.nav`) with `var(--nav-padding-right)` to clear the fixed theme toggle button.
    - Dual-pillar grid (`.dual-pillar-grid`) renders side-by-side (2 columns).
 2. **Tablet / Stacked Layout (≤ 860px)**:
    - Desktop `.nav` is hidden; `.mobile-header` and collapsible `#mobile-menu` take over.
-   - Layout stacks vertically into a single column: `intro` section appears at the top, followed by `sidebar`, followed by `main`.
+   - Layout stacks vertically into a single column: `intro` appears at the top, followed by `sidebar`, followed by `main`.
    - Sidebar becomes a 2-column grid (`1fr 1fr`) where education and certifications sit side-by-side (`.sidebar-block--half`).
    - Dual-pillar grid stacks into 1 column.
 3. **Mobile Phone (≤ 560px)**:
-   - Margins and gutters tighten to `--sp-4` (20px).
-   - Type scale steps down: `--fs-display: 28px`, `--fs-heading: 16px`, `--fs-sub: 13px`.
-   - Row vertical padding drops from 20px to 18px (`--row-pad: 18px`).
+   - Gutters and row padding tighten via responsive tokens (`--layout-gutter: var(--space-5)`, `--row-pad: var(--space-4)`).
+   - Type scale steps down (`--fs-display: 28px`, `--fs-heading: 16px`, `--fs-sub: 13px`).
 
 ---
 
@@ -91,7 +92,7 @@ When modifying or introducing components:
 ## 6. Development & Verification Checklist
 
 Before finalizing any changes, verify:
-- [ ] **Design Tokens**: All newly introduced CSS values reference appropriate tokens in [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
+- [ ] **Design Tokens**: All newly introduced CSS values reference tokens in [`tokens.css`](tokens.css), with zero hardcoded colors, raw font overrides, or static spacing/radius offsets.
 - [ ] **Theme Switching**: Tested in both light mode and dark mode; all text is legible and has sufficient contrast.
 - [ ] **Responsiveness**: Checked desktop (>860px), tablet (560px–860px), and mobile (≤560px) viewports.
 - [ ] **Interactive Elements**: Accordions expand and collapse properly; mobile menu opens, closes, and closes upon navigation link click; scroll cues show/hide accurately.
